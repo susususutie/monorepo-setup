@@ -5,20 +5,10 @@ import type { TableDataRow, ScenarioKey } from './types'
 import { scenarios } from './scenarios'
 import { generateDataSource } from './dataGenerator'
 
-interface TableDemoProps {
-  initialScenario?: ScenarioKey
-  initialUsePlus?: boolean
-  dataLength?: number
-}
-
-export default function TableDemo({
-  initialScenario = 'user',
-  initialUsePlus = true,
-  dataLength = 10,
-}: TableDemoProps) {
-  const [activeScenario, setActiveScenario] = useState<ScenarioKey>(initialScenario)
-  const [usePlus, setUsePlus] = useState(initialUsePlus)
-  const [dataSource, setDataSource] = useState<TableDataRow[]>(() => generateDataSource(dataLength))
+export default function TableDemo() {
+  const [activeScenario, setActiveScenario] = useState<ScenarioKey>('user')
+  const [usePlus, setUsePlus] = useState(true)
+  const [dataSource, setDataSource] = useState<TableDataRow[]>(() => generateDataSource(10))
 
   const currentScenario = scenarios.find(s => s.key === activeScenario)
 
@@ -27,7 +17,7 @@ export default function TableDemo({
   }
 
   const handleRegenerateData = () => {
-    setDataSource(generateDataSource(dataLength))
+    setDataSource(generateDataSource(10))
   }
 
   const handleChangeScenario = (key: string) => {
@@ -65,11 +55,12 @@ export default function TableDemo({
 
         <Table<TableDataRow>
           rowKey='id'
-          scroll={{ x: 'max-content' }}
+          size='small'
+          scroll={{ x: 'max-content', y: 490 }}
           dataSource={dataSource}
           columns={usePlus ? tableColumnsTransformer(currentScenario.columnsPlus) : currentScenario.columns}
           pagination={{
-            pageSize: 10,
+            // pageSize: 10,
             showSizeChanger: true,
             showTotal: total => `共 ${total} 条`,
           }}
