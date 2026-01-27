@@ -77,7 +77,7 @@ export const userManagementColumnsPlus: TableColumnsTypePlus<TableDataRow> = [
       },
       {
         title: '性别',
-        dataIndex: ['person', 'sex'],
+        dataIndex: ['person', 'sex_type'],
         width: 80,
         valueType: 'status',
         valueParams: { male: '男', female: '女' },
@@ -95,33 +95,24 @@ export const userManagementColumnsPlus: TableColumnsTypePlus<TableDataRow> = [
     title: '账户状态',
     dataIndex: ['account', 'userStatus'],
     width: 100,
-    valueType: 'status',
+    valueType: 'tag',
     valueParams: {
-      active: '正常',
-      inactive: '未激活',
-      suspended: '已暂停',
-      banned: '已封禁',
-    },
-    render: (status: string) => {
-      const colorMap: Record<string, string> = {
-        active: 'green',
-        inactive: 'default',
-        suspended: 'orange',
-        banned: 'red',
-      }
-      return <Tag color={colorMap[status]}>{status}</Tag>
+      active: { color: 'green', text: '正常' },
+      inactive: { color: 'default', text: '未激活' },
+      suspended: { color: 'orange', text: '已暂停' },
+      banned: { color: 'red', text: '已封禁' },
     },
   },
   {
     title: '验证状态',
     dataIndex: 'verificationStatus',
     width: 100,
-    valueType: 'status',
+    valueType: 'tag',
     valueParams: {
-      verified: '已验证',
-      unverified: '未验证',
-      pending: '待审核',
-      rejected: '已拒绝',
+      verified: { color: 'green', text: '已验证' },
+      unverified: { color: 'default', text: '未验证' },
+      pending: { color: 'orange', text: '待审核' },
+      rejected: { color: 'red', text: '已拒绝' },
     },
   },
   {
@@ -154,9 +145,7 @@ export const userManagementColumnsPlus: TableColumnsTypePlus<TableDataRow> = [
       <Space>
         <Typography.Link>编辑</Typography.Link>
         <Typography.Link type='danger'>删除</Typography.Link>
-        {record.account.userStatus === 'active' && (
-          <Typography.Link type='warning'>禁用</Typography.Link>
-        )}
+        {record.account.userStatus === 'active' && <Typography.Link type='warning'>禁用</Typography.Link>}
       </Space>
     ),
   },
@@ -300,9 +289,7 @@ export const userManagementColumns: TableColumnsType<TableDataRow> = [
       <Space>
         <Typography.Link>编辑</Typography.Link>
         <Typography.Link type='danger'>删除</Typography.Link>
-        {record.account.userStatus === 'active' && (
-          <Typography.Link type='warning'>禁用</Typography.Link>
-        )}
+        {record.account.userStatus === 'active' && <Typography.Link type='warning'>禁用</Typography.Link>}
       </Space>
     ),
   },

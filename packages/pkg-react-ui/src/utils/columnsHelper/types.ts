@@ -9,6 +9,7 @@ import { type BooleanParams } from './transformer/boolean'
 import { type EllipsisParams } from './transformer/ellipsis'
 import { type TextParams } from './transformer/text'
 import { type ActionsParams } from './transformer/actions'
+import { type TagParams } from './transformer/tag'
 
 export type AnyObject = Record<PropertyKey, any> // 'antd/es/_util/type'
 
@@ -25,6 +26,7 @@ export interface BuiltInValueParamsMap {
   ellipsis: EllipsisParams
   text: TextParams
   actions: ActionsParams
+  tag: TagParams
 }
 export interface CustomValueParamsMap {}
 export type ValueParamsMap = BuiltInValueParamsMap & CustomValueParamsMap
