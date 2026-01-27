@@ -127,7 +127,16 @@ export const userManagementColumnsPlus: TableColumnsTypePlus<TableDataRow> = [
     title: '登录次数',
     dataIndex: ['account', 'loginCount'],
     width: 100,
-    valueType: 'number',
+    valueType: 'int',
+    valueParams: {
+      // prefix: '登录',
+      suffix: '次',
+      min: 0,
+      minText: '未登录',
+      max: 999,
+      maxText: '999+次',
+      thousandsSeparator: false,
+    },
   },
   {
     title: '注册时间',

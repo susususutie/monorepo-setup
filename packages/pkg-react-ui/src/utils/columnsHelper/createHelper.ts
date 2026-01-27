@@ -5,6 +5,7 @@ import { ellipsisTransformer } from './transformer/ellipsis'
 import { moneyTransformer } from './transformer/money'
 import { numberTransformer } from './transformer/number'
 import { avatarTransformer } from './transformer/avatar'
+import { intTransformer } from './transformer/int'
 import { statusTransformer } from './transformer/status'
 import { tagTransformer } from './transformer/tag'
 import { textTransformer } from './transformer/text'
@@ -30,6 +31,7 @@ export default function createHelper() {
     actions: actionsTransformer,
     tag: tagTransformer,
     avatar: avatarTransformer,
+    int: intTransformer,
   } as Record<keyof BuiltInValueParamsMap, ColumnTransformer>
 
   const transformColumnsPlus = <RecordType = AnyObject>(cols: ColumnsTypePlus<RecordType>): ColumnsType<RecordType> => {
