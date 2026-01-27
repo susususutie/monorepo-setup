@@ -19,7 +19,8 @@ export const userManagementColumnsPlus: TableColumnsTypePlus<TableDataRow> = [
         title: '头像',
         dataIndex: ['account', 'avatar'],
         width: 80,
-        render: (url: string) => <Avatar src={url} />,
+        valueType: 'avatar',
+        valueParams: { shape: 'square' },
       },
       {
         title: '用户名',
