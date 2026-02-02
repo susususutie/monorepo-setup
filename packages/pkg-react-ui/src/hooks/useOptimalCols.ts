@@ -1,5 +1,3 @@
-import { useEffect, useRef, useState } from 'react'
-
 type Strategy = 'conservative' | 'greedy' | 'compress'
 
 import useElementWidth from './useElementWidth'
