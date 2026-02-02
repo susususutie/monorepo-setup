@@ -1,0 +1,55 @@
+import '@testing-library/jest-dom'
+import { vi } from 'vitest'
+
+// Mock ResizeObserver
+global.ResizeObserver = vi.fn().mockImplementation(() => ({
+  observe: vi.fn(),
+  unobserve: vi.fn(),
+  disconnect: vi.fn(),
+}))
+
+// Mock window.matchMedia
+Object.defineProperty(window, 'matchMedia', {
+  writable: true,
+  value: vi.fn().mockImplementation(query => ({
+    matches: false,
+    media: query,
+    onchange: null,
+    addListener: vi.fn(),
+    removeListener: vi.fn(),
+    addEventListener: vi.fn(),
+    removeEventListener: vi.fn(),
+    dispatchEvent: vi.fn(),
+  })),
+})
+
+// Mock requestAnimationFrame and cancelAnimationFrame
+global.requestAnimationFrame = vi.fn((callback: FrameRequestCallback) => {
+  return window.setTimeout(() => callback(performance.now()), 16)
+})
+
+global.cancelAnimationFrame = vi.fn((id: number) => {
+  window.clearTimeout(id)
+})
+
+// Mock performance.now()
+Object.defineProperty(global, 'performance', {
+  writable: true,
+  value: {
+    now: vi.fn(() => Date.now()),
+  },
+})
+
+// Mock console methods to reduce noise in tests
+const originalConsoleWarn = console.warn
+const originalConsoleError = console.error
+
+console.warn = (...args: any[]) => {
+  // Filter out specific warnings if needed
+  originalConsoleWarn.apply(console, args)
+}
+
+console.error = (...args: any[]) => {
+  // Filter out specific errors if needed
+  originalConsoleError.apply(console, args)
+}
