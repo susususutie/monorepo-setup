@@ -2,7 +2,7 @@ packages:
   - playground/*
   - docs
   - packages/*
-  - examples/*
+  - tests/*
 
 catalog:
   '@types/node': ^22.13.4

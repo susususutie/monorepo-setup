@@ -12,9 +12,9 @@ graph TD
       V[pkg-vue-ui]
     end
     subgraph playground
-      PRTS[vite-react-ts]
-      PR18[vite-react18-js]
-      PVTS[vue-ts]
+      PRTS[react]
+      PR18[react18-js]
+      PVTS[vue]
       PVT[vanilla-ts]
     end
   end
@@ -106,6 +106,7 @@ graph TD
 ```
 
 ### pkg-react-ui 组件库
+
 ```mermaid
 graph TD
   RI[index.ts]

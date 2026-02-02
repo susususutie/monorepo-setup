@@ -4,15 +4,12 @@
   "type": "module",
   "scripts": {
     "build": "pnpm -r build",
-    "dev:ts": "pnpm --filter vanilla-ts dev",
-    "build:ts": "pnpm --filter vanilla-ts build",
-    "preview:ts": "pnpm --filter vanilla-ts preview",
-    "dev:react": "pnpm --filter vite-react-ts dev",
-    "build:react": "pnpm --filter vite-react-ts build",
-    "preview:react": "pnpm --filter vite-react-ts preview",
-    "dev:vue": "pnpm --filter vue-ts dev",
-    "build:vue": "pnpm --filter vue-ts build",
-    "preview:vue": "pnpm --filter vue-ts preview"
+    "dev:react": "pnpm --filter react dev",
+    "build:react": "pnpm --filter react build",
+    "preview:react": "pnpm --filter react preview",
+    "dev:vue": "pnpm --filter vue dev",
+    "build:vue": "pnpm --filter vue build",
+    "preview:vue": "pnpm --filter vue preview"
   },
   "devDependencies": {},
   "engines": {

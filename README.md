@@ -31,7 +31,6 @@ pnpm dev
 
 - React TypeScript: http://localhost:5173
 - Vue TypeScript: http://localhost:5175
-- Vanilla TypeScript: http://localhost:5176
 
 ## 📦 主要包
 
@@ -83,7 +82,7 @@ pnpm --filter vite-react-ts add -D eslint-plugin-react
 ### 实时开发配置
 
 ```typescript
-// playground/vite-react-ts/vite.config.ts
+// playground/react/vite.config.ts
 // https://vite.dev/config/
 export default defineConfig({
   resolve: {
@@ -98,7 +97,7 @@ export default defineConfig({
 
 ```json
 // 用于编辑器中点击跳转
-// playground/vite-react-ts/tsconfig.app.json
+// playground/react/tsconfig.app.json
 {
   "compilerOptions": {
     "paths": {
@@ -124,7 +123,7 @@ pnpm --filter pkg-utils test:coverage        # 覆盖率报告
 
 # 开发
 pnpm dev                                      # 所有应用
-pnpm --filter vite-react-ts dev              # 指定应用
+pnpm --filter react dev              # 指定应用
 
 # 依赖管理
 pnpm --filter pkg-utils add lodash           # 添加依赖
