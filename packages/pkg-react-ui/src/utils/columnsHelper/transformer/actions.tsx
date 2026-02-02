@@ -8,8 +8,9 @@ export type ActionsParams = {
 }
 
 // 操作转换器
-const actionsTransformer: ColumnTransformer<ActionsParams> = (params = {}, column) => {
+const actionsTransformer: ColumnTransformer<ActionsParams> = (params = {}, column, globalConfig) => {
   const { size = 'small', split = null } = params
+  const { emptyText } = globalConfig
   const originalRender = column.render
 
   return {
@@ -17,21 +18,22 @@ const actionsTransformer: ColumnTransformer<ActionsParams> = (params = {}, colum
     render: (value, record, index) => {
       const originalChildren = originalRender?.(value, record, index)
       if (!originalChildren) {
-        return '-'
+        return emptyText
       }
 
       if (Array.isArray(originalChildren)) {
-        if (originalChildren.filter(isValidElement).length > 0) {
-          return (
-            <Space size={size} split={split}>
-              {originalChildren.map(item => (isValidElement(item) ? item : null))}
-            </Space>
-          )
+        const validChildren = originalChildren.filter(isValidElement)
+        if (validChildren.length === 0) {
+          return emptyText
         }
-        return '-'
-      } else {
-        return originalChildren
+        return (
+          <Space size={size} split={split}>
+            {validChildren}
+          </Space>
+        )
       }
+
+      return originalChildren
     },
   }
 }

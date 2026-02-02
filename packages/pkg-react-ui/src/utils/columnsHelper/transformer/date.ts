@@ -5,15 +5,15 @@ export interface DateParams {
 }
 
 // 日期格式化
-export const dateTransformer: ColumnTransformer<DateParams> = (params = {}, column) => {
+export const dateTransformer: ColumnTransformer<DateParams> = (params = {}, column, globalConfig) => {
   const { format = 'YYYY-MM-DD' } = params
 
   return {
     ...column,
     render: (value: string | Date | number) => {
-      if (!value) {
-        return '-'
-      }
+      if (value === null) return globalConfig.nullText
+      if (value === undefined) return globalConfig.undefinedText
+      if (value === '') return globalConfig.emptyText
 
       const date = new Date(value)
       if (isNaN(date.getTime())) {

@@ -11,12 +11,8 @@ export const booleanTransformer: ColumnTransformer<BooleanParams> = (params = {}
 
   return {
     ...column,
-    render: (value: boolean) => {
-      if (value) {
-        return trueText
-      } else {
-        return falseText
-      }
+    render: (value: unknown) => {
+      return value ? trueText : falseText
     },
   }
 }

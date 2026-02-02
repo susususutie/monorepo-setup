@@ -1,11 +1,21 @@
-import { type ColumnTransformer } from '../types'
+/**
+ * 整数转换器
+ * 提供整数格式化功能，包括千分位分隔符、边界值处理、前后缀等
+ */
 
-export interface IntParams {
+import { type BaseParams, type ColumnTransformer } from '../types'
+
+export interface IntParams extends BaseParams {
   /**
    * 是否显示千分位分隔符
    * @default true
    */
   thousandsSeparator?: boolean
+  /**
+   * 小数位数（0表示纯整数）
+   * @default 0
+   */
+  decimalPlaces?: number
   /**
    * 最小值，低于此值显示为指定文本
    */
@@ -33,38 +43,118 @@ export interface IntParams {
    */
   suffix?: string
   /**
-   * 当值为空(null/undefined/空字符串)时的显示文本
-   * @default '-'
+   * 区域设置，影响数字格式
+   * @default 'zh-CN'
    */
-  emptyText?: string
+  locale?: string
 }
 
-// 整数转换器
-export const intTransformer: ColumnTransformer<IntParams> = (params = {}, column) => {
+/**
+ * 安全地将值转换为整数
+ */
+const safeParseInt = (value: string | number): number | null => {
+  if (typeof value === 'number') {
+    return Number.isInteger(value) ? value : Math.floor(value)
+  }
+
+  if (typeof value === 'string') {
+    // 移除空格和非数字字符（除了负号和小数点）
+    const cleanValue = value.trim()
+
+    // 处理科学计数法
+    if (cleanValue.includes('e') || cleanValue.includes('E')) {
+      const num = Number(cleanValue)
+      return Number.isNaN(num) ? null : Math.floor(num)
+    }
+
+    // 普通数字解析
+    const num = Number(cleanValue)
+    return Number.isNaN(num) ? null : Math.floor(num)
+  }
+
+  return null
+}
+
+/**
+ * 使用Intl.NumberFormat格式化数字
+ */
+const formatNumber = (value: number, options: {
+  thousandsSeparator: boolean
+  decimalPlaces: number
+  locale: string
+}): string => {
+  try {
+    const formatter = new Intl.NumberFormat(options.locale, {
+      minimumFractionDigits: options.decimalPlaces,
+      maximumFractionDigits: options.decimalPlaces,
+      useGrouping: options.thousandsSeparator
+    })
+    return formatter.format(value)
+  } catch (error) {
+    // 如果Intl不支持，回退到toLocaleString
+    console.warn('[intTransformer] Intl.NumberFormat not supported, falling back to toLocaleString')
+    return value.toLocaleString(options.locale, {
+      minimumFractionDigits: options.decimalPlaces,
+      maximumFractionDigits: options.decimalPlaces
+    })
+  }
+}
+
+/**
+ * 整数转换器
+ *
+ * @example
+ * ```tsx
+ * {
+ *   title: '数量',
+ *   dataIndex: 'count',
+ *   valueType: 'int',
+ *   valueParams: {
+ *     thousandsSeparator: true,
+ *     min: 0,
+ *     minText: '暂无',
+ *     suffix: '件'
+ *   }
+ * }
+ * ```
+ */
+export const intTransformer: ColumnTransformer<IntParams> = (params = {}, column, globalConfig) => {
   const {
     thousandsSeparator = true,
+    decimalPlaces = 0,
     min,
     minText = '-',
     max,
     maxText = '-',
     prefix = '',
     suffix = '',
-    emptyText = '-'
+    locale = 'zh-CN'
   } = params
+  
+  // 解析空值配置：params 覆盖全局配置
+  const nullText = params.nullText ?? globalConfig.nullText
+  const undefinedText = params.undefinedText ?? globalConfig.undefinedText
+  const emptyText = params.emptyText ?? globalConfig.emptyText
 
   return {
     ...column,
     render: (value: number | string) => {
-      // 处理空值
-      if (value === null || value === undefined || value === '') {
+      // 处理空值 - 精细化区分
+      if (value === null) {
+        return nullText
+      }
+      if (value === undefined) {
+        return undefinedText
+      }
+      if (value === '') {
         return emptyText
       }
 
-      // 转换为数字
-      const numValue = typeof value === 'string' ? parseInt(value, 10) : Math.floor(value)
-      
+      // 安全转换为整数
+      const numValue = safeParseInt(value)
+
       // 检查是否为有效数字
-      if (isNaN(numValue)) {
+      if (numValue === null) {
         return String(value)
       }
 
@@ -79,12 +169,11 @@ export const intTransformer: ColumnTransformer<IntParams> = (params = {}, column
       }
 
       // 格式化显示
-      let formattedValue: string
-      if (thousandsSeparator) {
-        formattedValue = numValue.toLocaleString('zh-CN')
-      } else {
-        formattedValue = String(numValue)
-      }
+      const formattedValue = formatNumber(numValue, {
+        thousandsSeparator,
+        decimalPlaces,
+        locale
+      })
 
       return `${prefix}${formattedValue}${suffix}`
     },

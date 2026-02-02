@@ -1,4 +1,4 @@
-import { type ColumnTransformer } from '../types'
+import { type BaseParams, type ColumnTransformer } from '../types'
 
 /**
  * 货币格式化参数接口
@@ -16,7 +16,7 @@ import { type ColumnTransformer } from '../types'
  * }
  * ```
  */
-export interface MoneyParams {
+export interface MoneyParams extends BaseParams {
   prefix?: string
   suffix?: string
   precision?: number
@@ -70,15 +70,20 @@ export interface MoneyParams {
  * }
  * ```
  */
-export const moneyTransformer: ColumnTransformer<MoneyParams> = (params = {}, column) => {
+export const moneyTransformer: ColumnTransformer<MoneyParams> = (params = {}, column, globalConfig) => {
   const { prefix = '¥', precision = 2, suffix = '' } = params
+  
+  // 解析空值配置：params 覆盖全局配置
+  const nullText = params.nullText ?? globalConfig.nullText
+  const undefinedText = params.undefinedText ?? globalConfig.undefinedText
+  const emptyText = params.emptyText ?? globalConfig.emptyText
 
   return {
     ...column,
     render: (value: number | string) => {
-      if (value === null || value === undefined || value === '') {
-        return '-'
-      }
+      if (value === null) return nullText
+      if (value === undefined) return undefinedText
+      if (value === '') return emptyText
 
       const numValue = typeof value === 'string' ? parseFloat(value) : value
       if (isNaN(numValue)) {

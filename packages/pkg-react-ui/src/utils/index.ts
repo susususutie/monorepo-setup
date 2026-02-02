@@ -4,8 +4,12 @@ export {
   columnsHelper,
   registerValueType,
   tableColumnsTransformer,
+  setGlobalConfig,
+  getGlobalConfig,
   type ColumnsTypePlus as TableColumnsTypePlus,
   type ColumnPlusType as TableColumnPlusType,
   type ColumnGroupPlusType as TableColumnGroupPlusType,
   type CustomValueParamsMap as TableCustomValueParamsMap,
+  type GlobalConfig as TableGlobalConfig,
+  type BaseParams as TableBaseParams,
 } from './columnsHelper'
