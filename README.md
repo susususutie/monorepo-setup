@@ -1,6 +1,7 @@
 # monorepo-setup
 
 基于 pnpm 的现代化 monorepo 项目示例，展示单仓库管理最佳实践。
+packages 目录下为库源码，包含单元测试。playground 目录用于开发调试和视觉验证。tests 目录下为跨包的集成测试或E2E测试代码。
 
 ## ✨ 特性
 

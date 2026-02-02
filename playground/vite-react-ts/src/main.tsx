@@ -3,7 +3,7 @@ import { createRoot } from 'react-dom/client'
 import './index.css'
 // import ImportTest from './demos/import-test'
 // import UseOptimalCols from './demos/useOptimalCols'
-import TableDemo from './demos/table-columns/TableDemo'
+import TableDemo from './demos/table-columns/index.tsx'
 // import UseIntAnimatedNumber from './demos/useIntAnimatedNumber'
 // import KimiLayout from './demos/KimiLayout'
 
