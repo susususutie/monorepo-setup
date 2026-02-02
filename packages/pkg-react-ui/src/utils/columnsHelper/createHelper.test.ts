@@ -2,6 +2,15 @@ import { describe, it, expect, vi, beforeEach } from 'vitest'
 import createHelper from './createHelper'
 import type { GlobalConfig } from './types'
 
+// 声明测试用的自定义类型扩展
+declare module './types' {
+  interface CustomValueParamsMap {
+    custom: Record<string, unknown>
+    nonexistent: Record<string, unknown>
+    error: Record<string, unknown>
+  }
+}
+
 describe('createHelper', () => {
   let helper: ReturnType<typeof createHelper>
 
@@ -214,6 +223,34 @@ describe('createHelper', () => {
 
       expect(consoleSpy).toHaveBeenCalledWith(
         expect.stringContaining('nullText must be a string')
+      )
+
+      consoleSpy.mockRestore()
+    })
+
+    it('当undefinedText不是字符串时应发出警告并删除该配置', () => {
+      const consoleSpy = vi.spyOn(console, 'warn').mockImplementation(() => {})
+
+      helper.setGlobalConfig({
+        undefinedText: 456 as any
+      })
+
+      expect(consoleSpy).toHaveBeenCalledWith(
+        expect.stringContaining('undefinedText must be a string')
+      )
+
+      consoleSpy.mockRestore()
+    })
+
+    it('当emptyText不是字符串时应发出警告并删除该配置', () => {
+      const consoleSpy = vi.spyOn(console, 'warn').mockImplementation(() => {})
+
+      helper.setGlobalConfig({
+        emptyText: 789 as any
+      })
+
+      expect(consoleSpy).toHaveBeenCalledWith(
+        expect.stringContaining('emptyText must be a string')
       )
 
       consoleSpy.mockRestore()

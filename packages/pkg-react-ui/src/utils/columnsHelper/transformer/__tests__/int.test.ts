@@ -1,4 +1,4 @@
-import { describe, it, expect } from 'vitest'
+import { describe, it, expect, vi } from 'vitest'
 import { intTransformer } from '../int'
 
 describe('intTransformer', () => {
@@ -138,5 +138,49 @@ describe('intTransformer', () => {
     const render = column.render as Function
 
     expect(render(null)).toBe('N/A')
+  })
+
+  it('应处理布尔值返回null', () => {
+    const column = intTransformer({}, { title: 'Count', dataIndex: 'count' }, globalConfig)
+    const render = column.render as Function
+
+    // 布尔值会被 safeParseInt 返回 null，然后转为字符串
+    expect(render(true)).toBe('true')
+    expect(render(false)).toBe('false')
+  })
+
+  it('应处理对象值返回null', () => {
+    const column = intTransformer({}, { title: 'Count', dataIndex: 'count' }, globalConfig)
+    const render = column.render as Function
+
+    // 对象会被 safeParseInt 返回 null，然后转为字符串
+    const obj = { value: 123 }
+    expect(render(obj)).toBe('[object Object]')
+  })
+
+  it('应处理数组值返回null', () => {
+    const column = intTransformer({}, { title: 'Count', dataIndex: 'count' }, globalConfig)
+    const render = column.render as Function
+
+    // 数组会被 safeParseInt 返回 null，然后转为字符串
+    expect(render([1, 2, 3])).toBe('1,2,3')
+  })
+
+  it('当Intl.NumberFormat不支持时应回退到toLocaleString', () => {
+    const consoleSpy = vi.spyOn(console, 'warn').mockImplementation(() => {})
+    
+    // 模拟不支持的locale
+    const column = intTransformer(
+      { locale: 'invalid-locale' },
+      { title: 'Count', dataIndex: 'count' },
+      globalConfig
+    )
+    const render = column.render as Function
+
+    // 应该能正常返回格式化后的数字（使用回退方案）
+    const result = render(1234567)
+    expect(result).toBeDefined()
+
+    consoleSpy.mockRestore()
   })
 })

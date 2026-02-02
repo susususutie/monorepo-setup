@@ -40,7 +40,7 @@ describe('useControllableState', () => {
 
     it('调用onChange回调当值变化', () => {
       const onChange = vi.fn()
-      const { result } = renderHook(() => useControllableState(undefined, onChange, 'initial'))
+      const { result } = renderHook(() => useControllableState<string>(undefined, onChange, 'initial'))
       const [, setValue] = result.current
 
       act(() => {
@@ -89,7 +89,7 @@ describe('useControllableState', () => {
 
     it('调用onChange但不更新内部状态', () => {
       const onChange = vi.fn()
-      const { result } = renderHook(() => useControllableState('controlled', onChange, 'default'))
+      const { result } = renderHook(() => useControllableState<string>('controlled', onChange, 'default'))
       const [, setValue] = result.current
 
       act(() => {

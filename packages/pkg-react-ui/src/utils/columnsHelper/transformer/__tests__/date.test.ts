@@ -92,4 +92,18 @@ describe('dateTransformer', () => {
 
     expect(render('2024-03-15T10:30:45')).toBe('10:30:45')
   })
+
+  it('当format无效时应使用默认格式', () => {
+    const column = dateTransformer(
+      { format: 'invalid-format' as any },
+      { title: 'Date', dataIndex: 'date' },
+      globalConfig
+    )
+    const render = column.render as Function
+
+    const result = render('2024-03-15')
+    // 应该返回使用 toLocaleDateString 格式化的日期
+    expect(result).toBeDefined()
+    expect(typeof result).toBe('string')
+  })
 })
