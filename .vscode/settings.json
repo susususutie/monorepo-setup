@@ -16,7 +16,7 @@
   "editor.guides.indentation": true,
   "editor.tabSize": 2,
   "editor.indentSize": "tabSize",
-  "editor.fontFamily": "'Sarasa Mono SC', Consolas",
+  // "editor.fontFamily": "'Maple Mono NF CN', '等距更纱黑体 SC', 'Sarasa Mono SC', Consolas",
   "editor.minimap.enabled": false,
   "editor.minimap.autohide": "scroll",
   "editor.detectIndentation": false,
