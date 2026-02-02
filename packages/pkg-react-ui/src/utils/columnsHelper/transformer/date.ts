@@ -10,7 +10,7 @@ export const dateTransformer: ColumnTransformer<DateParams> = (params = {}, colu
 
   return {
     ...column,
-    render: (value: string | Date | number) => {
+    render: (value: unknown) => {
       if (value === null) return globalConfig.nullText
       if (value === undefined) return globalConfig.undefinedText
       if (value === '') return globalConfig.emptyText
@@ -30,9 +30,9 @@ export const dateTransformer: ColumnTransformer<DateParams> = (params = {}, colu
 
       switch (format) {
         case 'YYYY-MM-DD':
-          return `${year}-${month}-${day}`
+          return `${year.toString()}-${month}-${day}`
         case 'YYYY-MM-DD HH:mm:ss':
-          return `${year}-${month}-${day} ${hours}:${minutes}:${seconds}`
+          return `${year.toString()}-${month}-${day} ${hours}:${minutes}:${seconds}`
         case 'MM-DD':
           return `${month}-${day}`
         case 'HH:mm:ss':

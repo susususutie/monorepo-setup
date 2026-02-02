@@ -90,7 +90,7 @@ const formatNumber = (value: number, options: {
       useGrouping: options.thousandsSeparator
     })
     return formatter.format(value)
-  } catch (error) {
+  } catch {
     // 如果Intl不支持，回退到toLocaleString
     console.warn('[intTransformer] Intl.NumberFormat not supported, falling back to toLocaleString')
     return value.toLocaleString(options.locale, {
@@ -138,7 +138,7 @@ export const intTransformer: ColumnTransformer<IntParams> = (params = {}, column
 
   return {
     ...column,
-    render: (value: number | string) => {
+    render: (value: number | string | null | undefined) => {
       // 处理空值 - 精细化区分
       if (value === null) {
         return nullText

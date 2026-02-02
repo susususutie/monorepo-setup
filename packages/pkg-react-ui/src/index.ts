@@ -1,5 +1,3 @@
 export * from './hooks'
-export * from './layouts'
-export * from './list'
-export { default as Demo } from './Demo'
+export * from './components'
 export * from './utils'

@@ -1,6 +1,5 @@
 import { describe, it, expect, vi, beforeEach } from 'vitest'
 import createHelper from './createHelper'
-import type { GlobalConfig } from './types'
 
 // 声明测试用的自定义类型扩展
 declare module './types' {

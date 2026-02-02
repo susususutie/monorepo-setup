@@ -117,7 +117,7 @@ export default function createHelper() {
 
         // 直接使用已解析的全局配置
         // 每个 transformer 按需处理 valueParams 中的空值覆盖逻辑
-        return columnsTransformer(valueParams, rest, globalConfig) as ColumnType<RecordType>
+        return columnsTransformer(valueParams, rest, globalConfig)
       })
   }
 
@@ -137,7 +137,7 @@ export default function createHelper() {
      * }))
      * ```
      */
-    registerValueType<P = any, RecordType = AnyObject>(
+    registerValueType<P = unknown, RecordType = AnyObject>(
       valueType: string,
       transformer: ColumnTransformer<P, RecordType>
     ) {
@@ -151,7 +151,8 @@ export default function createHelper() {
       }
 
       // 检查是否覆盖内置类型
-      if (builtInTransformer[valueType as keyof BuiltInValueParamsMap]) {
+      const builtInKeys = Object.keys(builtInTransformer) as (keyof BuiltInValueParamsMap)[]
+      if (builtInKeys.includes(valueType as keyof BuiltInValueParamsMap)) {
         console.warn(`[createHelper.registerValueType] Overriding built-in transformer for valueType '${valueType}'`)
       }
 

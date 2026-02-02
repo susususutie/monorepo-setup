@@ -1,4 +1,4 @@
-import { useState, useCallback, Dispatch, SetStateAction, useRef } from 'react'
+import { useState, useCallback, type Dispatch, type SetStateAction, useRef } from 'react'
 
 /**
  * 同时支持受控 & 非受控的 State

@@ -1,6 +1,7 @@
-type Strategy = 'conservative' | 'greedy' | 'compress'
-
+import type { RefObject } from 'react'
 import useElementWidth from './useElementWidth'
+
+type Strategy = 'conservative' | 'greedy' | 'compress'
 
 function getOptimalCols(opts: {
   /**
@@ -44,7 +45,7 @@ function getOptimalCols(opts: {
   }
 
   /* ---------- 2. 可压缩策略 ---------- */
-  const minItemWidth = itemIdealWidth * compressRatio!
+  const minItemWidth = itemIdealWidth * (compressRatio ?? 0.8)
   // 先按理想宽度算“最大可能列数”
   let cols = Math.floor((parentWidth + gap) / (itemIdealWidth + gap))
   cols = Math.max(1, cols)
@@ -89,11 +90,11 @@ export default function useOptimalCols<T extends HTMLElement = HTMLDivElement>(
   /**
    * 单个元素的理想宽度
    */
-  itemIdealWidth: number = 256,
+  itemIdealWidth = 256,
   /**
    * 间距
    */
-  gap: number = 16,
+  gap = 16,
   /**
    * 策略：conservative（保守，默认）、greedy（贪婪）、compress（可压缩）
    */
@@ -101,9 +102,9 @@ export default function useOptimalCols<T extends HTMLElement = HTMLDivElement>(
   /**
    * 压缩比例：0.8（默认允许压缩到 80%，仅当 strategy = 'compress' 时生效）
    */
-  compressRatio: number = 0.8
+  compressRatio = 0.8
 ): {
-  ref: React.RefObject<T>
+  ref: RefObject<T>
   cols: number
   itemWidth: number
   parentWidth: number

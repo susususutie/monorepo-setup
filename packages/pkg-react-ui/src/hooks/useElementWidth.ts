@@ -1,3 +1,4 @@
+import type { RefObject } from 'react'
 import { useEffect, useRef, useState } from 'react'
 
 /**
@@ -12,7 +13,7 @@ export default function useElementWidth<T extends HTMLElement = HTMLDivElement>(
   /**
    * 元素 ref
    */
-  ref: React.RefObject<T>
+  ref: RefObject<T>
   /**
    * 元素宽度
    */

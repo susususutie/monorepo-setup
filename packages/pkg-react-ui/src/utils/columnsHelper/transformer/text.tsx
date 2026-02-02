@@ -1,6 +1,7 @@
-import { type BaseParams, type ColumnTransformer } from '../types'
+import type { BaseParams, ColumnTransformer } from '../types'
 
 import { Tooltip, type TooltipProps } from 'antd'
+import type { ReactNode } from 'react'
 import { Fragment } from 'react'
 
 export type TextParams = BaseParams & {
@@ -14,41 +15,37 @@ export type TextParams = BaseParams & {
   placement?: TooltipProps['placement']
 }
 
-export const textTransformer: ColumnTransformer<TextParams> = (params = {}, column, globalConfig) => {
+export const textTransformer: ColumnTransformer<TextParams> = (params, column, globalConfig) => {
   const { multiple = false } = params
-  
+
   // 解析空值配置：params 覆盖全局配置
   const nullText = params.nullText ?? globalConfig.nullText
   const undefinedText = params.undefinedText ?? globalConfig.undefinedText
   const emptyText = params.emptyText ?? globalConfig.emptyText
 
-  const getEmptyText = (value: unknown): string => {
-    if (value === null) return nullText
-    if (value === undefined) return undefinedText
-    return emptyText
-  }
-
   return {
     ...column,
-    render: (value: string, _record: any, _index: number) => {
+    render: (value: unknown) => {
       // 处理空值
-      if (value === null || value === undefined || value === '') {
-        return <Tooltip placement={params.placement ?? 'topLeft'} title={getEmptyText(value)}>{getEmptyText(value)}</Tooltip>
-      }
+      if (value === null) return nullText
+      if (value === undefined) return undefinedText
 
-      let formattedValue
-      if (multiple && typeof value === 'string' && value.includes('\n')) {
-        formattedValue = value.split('\n').map((line, index) => (
-          <Fragment key={index}>
+      const stringValue = (typeof value === 'string' ? value : String(value)).trim()
+      if (stringValue === '') return emptyText
+
+      let formattedValue: ReactNode
+      if (multiple && stringValue.includes('\n')) {
+        formattedValue = stringValue.split('\n').map((line, index) => (
+          <Fragment key={line}>
             {index > 0 && <br />}
             {line}
           </Fragment>
         ))
       } else {
-        formattedValue = value
+        formattedValue = stringValue
       }
       return (
-        <Tooltip placement={params.placement ?? 'topLeft'} title={formattedValue}>
+        <Tooltip placement={params.placement ?? 'topLeft'} title={stringValue}>
           {formattedValue}
         </Tooltip>
       )

@@ -1,3 +1,4 @@
+/* eslint-disable import/no-extraneous-dependencies */
 import '@testing-library/jest-dom'
 import { vi } from 'vitest'
 
@@ -11,7 +12,7 @@ global.ResizeObserver = vi.fn().mockImplementation(() => ({
 // Mock window.matchMedia
 Object.defineProperty(window, 'matchMedia', {
   writable: true,
-  value: vi.fn().mockImplementation(query => ({
+  value: vi.fn().mockImplementation((query: string) => ({
     matches: false,
     media: query,
     onchange: null,
@@ -24,8 +25,8 @@ Object.defineProperty(window, 'matchMedia', {
 })
 
 // Mock requestAnimationFrame and cancelAnimationFrame
-global.requestAnimationFrame = vi.fn((callback: FrameRequestCallback) => {
-  return window.setTimeout(() => callback(performance.now()), 16)
+global.requestAnimationFrame = vi.fn((callback: FrameRequestCallback): number => {
+  return window.setTimeout(() => { callback(performance.now()); }, 16)
 })
 
 global.cancelAnimationFrame = vi.fn((id: number) => {
@@ -44,12 +45,12 @@ Object.defineProperty(global, 'performance', {
 const originalConsoleWarn = console.warn
 const originalConsoleError = console.error
 
-console.warn = (...args: any[]) => {
+console.warn = (...args: unknown[]) => {
   // Filter out specific warnings if needed
-  originalConsoleWarn.apply(console, args)
+  originalConsoleWarn.apply(console, args as [string, ...unknown[]])
 }
 
-console.error = (...args: any[]) => {
+console.error = (...args: unknown[]) => {
   // Filter out specific errors if needed
-  originalConsoleError.apply(console, args)
+  originalConsoleError.apply(console, args as [string, ...unknown[]])
 }

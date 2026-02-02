@@ -20,6 +20,7 @@ import { type IntParams } from './transformer/int'
 /**
  * 任意对象类型
  */
+// eslint-disable-next-line @typescript-eslint/no-explicit-any
 export type AnyObject = Record<PropertyKey, any> // 'antd/es/_util/type'
 
 /**

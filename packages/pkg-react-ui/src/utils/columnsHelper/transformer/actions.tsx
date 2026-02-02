@@ -1,8 +1,8 @@
 import { type ColumnTransformer } from '../types'
 import { isValidElement } from 'react'
-import { Space, SpaceProps } from 'antd'
+import { Space, type SpaceProps } from 'antd'
 
-export type ActionsParams = {
+export interface ActionsParams {
   size?: SpaceProps['size']
   split?: SpaceProps['split']
 }

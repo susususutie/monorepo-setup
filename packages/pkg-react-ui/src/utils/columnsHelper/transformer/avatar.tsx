@@ -1,6 +1,7 @@
 import { type ColumnTransformer } from '../types'
 import { Avatar } from 'antd'
 import type { AvatarProps } from 'antd'
+import type { CSSProperties } from 'react'
 import { useState, useCallback } from 'react'
 
 export type AvatarParams = Pick<AvatarProps, 'size' | 'shape' | 'gap' | 'alt'> & {
@@ -154,7 +155,7 @@ export const avatarTransformer: ColumnTransformer<AvatarParams> = (params = {}, 
     }
 
     // 获取文字头像样式
-    const getTextAvatarStyle = (): React.CSSProperties | undefined => {
+    const getTextAvatarStyle = (): CSSProperties | undefined => {
       if (!enableTextAvatar) return undefined
 
       const backgroundColor = getColorFromText(value || '', textAvatarColors)
@@ -193,7 +194,7 @@ export const avatarTransformer: ColumnTransformer<AvatarParams> = (params = {}, 
             size={size}
             shape={shape}
             gap={gap}
-            alt={alt || 'Empty Avatar'}
+            alt={alt ?? 'Empty Avatar'}
             style={{ backgroundColor: '#d9d9d9', fontSize: typeof size === 'number' ? size * 0.4 : 14 }}
           >
             {emptyPlaceholder}

@@ -16,7 +16,7 @@ export const numberTransformer: ColumnTransformer<NumberParams> = (params = {}, 
 
   return {
     ...column,
-    render: (value: number | string) => {
+    render: (value: number | string | null | undefined) => {
       if (value === null) {
         return nullText
       }

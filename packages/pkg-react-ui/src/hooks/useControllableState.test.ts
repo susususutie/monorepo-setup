@@ -60,7 +60,7 @@ describe('useControllableState', () => {
 
     it('不应直接更新内部状态', () => {
       const onChange = vi.fn()
-      const { result, rerender } = renderHook(
+      const { result } = renderHook(
         ({ value }) => useControllableState(value, onChange, 'default'),
         { initialProps: { value: 'controlled' } }
       )

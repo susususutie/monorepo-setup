@@ -80,7 +80,7 @@ export const moneyTransformer: ColumnTransformer<MoneyParams> = (params = {}, co
 
   return {
     ...column,
-    render: (value: number | string) => {
+    render: (value: number | string | null | undefined) => {
       if (value === null) return nullText
       if (value === undefined) return undefinedText
       if (value === '') return emptyText
