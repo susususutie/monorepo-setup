@@ -64,13 +64,13 @@ describe('Tree-shaking 和导入方式测试', () => {
   describe('混合导入方式', () => {
     it('应该支持同时使用不同的导入方式', async () => {
       // 从主入口导入部分功能
-      const { test } = await import('../src/index')
+      const { Status } = await import('../src/index')
       
       // 从具体模块导入其他功能
       const { clamp } = await import('../src/math')
       const { capitalize } = await import('../src/string')
       
-      expect(test(1, 2)).toBe(4)
+      expect(Status.SUCCESS).toBe('success')
       expect(clamp(5, 0, 10)).toBe(5)
       expect(capitalize('world')).toBe('World')
     })

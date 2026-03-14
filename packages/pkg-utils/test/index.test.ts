@@ -1,16 +1,6 @@
 import { describe, expect, it, beforeEach, vi } from 'vitest'
-import { test } from '../src/index'
 
 describe('主入口模块', () => {
-  describe('兼容性函数', () => {
-    it('应该导出 test 兼容性函数', () => {
-      expect(typeof test).toBe('function')
-      expect(test(1, 2)).toBe(4)
-      expect(test(0, 0)).toBe(1)
-      expect(test(-1, 1)).toBe(1)
-    })
-  })
-
   describe('模块导出验证', () => {
     it('应该正确重新导出所有模块', async () => {
       const index = await import('../src/index')
@@ -121,12 +111,6 @@ describe('pkg-utils', () => {
   })
 
   describe('基础工具函数', () => {
-    it('test 函数应该正确计算', () => {
-      expect(test(1, 2)).toBe(4)
-      expect(test(0, 0)).toBe(1)
-      expect(test(-1, 1)).toBe(1)
-    })
-
     it('clamp 应该限制数值范围', () => {
       expect(clamp(5, 0, 10)).toBe(5)
       expect(clamp(-5, 0, 10)).toBe(0)

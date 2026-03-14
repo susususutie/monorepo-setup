@@ -2,7 +2,13 @@
  * TypeScript 类型定义
  */
 
-import { Status } from './constants'
+// 状态枚举 - 定义在 types 中以避免循环依赖
+export enum Status {
+  PENDING = 'pending',
+  SUCCESS = 'success',
+  ERROR = 'error',
+  CANCELLED = 'cancelled',
+}
 
 // 用户相关类型
 export interface User {

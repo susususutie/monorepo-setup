@@ -2,6 +2,9 @@
  * 基础常量定义
  */
 
+// 重新导出 types 中定义的状态枚举，保持向后兼容
+export { Status } from './types'
+
 // 数值常量
 export const one = 12
 export const two = 234
@@ -16,14 +19,6 @@ export const CONFIG = {
     ENABLE_LOGGING: false,
   },
 } as const
-
-// 状态枚举
-export enum Status {
-  PENDING = 'pending',
-  SUCCESS = 'success',
-  ERROR = 'error',
-  CANCELLED = 'cancelled',
-}
 
 // 优先级枚举
 export enum Priority {
