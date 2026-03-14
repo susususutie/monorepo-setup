@@ -28,7 +28,7 @@ catalog:
   eslint-plugin-react: 7.37.5
   eslint-plugin-react-hooks: 5.2.0
   eslint-plugin-react-refresh: ^0.4.19
-  typescript-eslint: ^8.32.0
+  typescript-eslint: ^8.57.0
   globals: 16.0.0
   # UI 库版本
   antd: ^5.27.2
