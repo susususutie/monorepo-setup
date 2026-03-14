@@ -15,6 +15,11 @@ export const dateTransformer: ColumnTransformer<DateParams> = (params = {}, colu
       if (value === undefined) return globalConfig.undefinedText
       if (value === '') return globalConfig.emptyText
 
+      // 排除非日期类型
+      if (typeof value !== 'string' && typeof value !== 'number' && !(value instanceof Date)) {
+        return String(value)
+      }
+
       const date = new Date(value)
       if (isNaN(date.getTime())) {
         return String(value)
