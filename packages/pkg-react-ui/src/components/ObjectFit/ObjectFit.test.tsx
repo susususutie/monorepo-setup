@@ -14,7 +14,7 @@ class MockResizeObserver {
   disconnect = mockDisconnect
 }
 
-global.ResizeObserver = MockResizeObserver as unknown as typeof ResizeObserver
+globalThis.ResizeObserver = MockResizeObserver as unknown as typeof ResizeObserver
 
 describe('ObjectFit 组件', () => {
   let consoleWarnSpy: ReturnType<typeof vi.spyOn>

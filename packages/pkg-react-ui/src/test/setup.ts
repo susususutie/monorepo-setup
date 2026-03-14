@@ -3,7 +3,7 @@ import '@testing-library/jest-dom'
 import { vi } from 'vitest'
 
 // Mock ResizeObserver
-global.ResizeObserver = vi.fn().mockImplementation(() => ({
+globalThis.ResizeObserver = vi.fn().mockImplementation(() => ({
   observe: vi.fn(),
   unobserve: vi.fn(),
   disconnect: vi.fn(),
@@ -25,16 +25,16 @@ Object.defineProperty(window, 'matchMedia', {
 })
 
 // Mock requestAnimationFrame and cancelAnimationFrame
-global.requestAnimationFrame = vi.fn((callback: FrameRequestCallback): number => {
+globalThis.requestAnimationFrame = vi.fn((callback: FrameRequestCallback): number => {
   return window.setTimeout(() => { callback(performance.now()); }, 16)
 })
 
-global.cancelAnimationFrame = vi.fn((id: number) => {
+globalThis.cancelAnimationFrame = vi.fn((id: number) => {
   window.clearTimeout(id)
 })
 
 // Mock performance.now()
-Object.defineProperty(global, 'performance', {
+Object.defineProperty(globalThis, 'performance', {
   writable: true,
   value: {
     now: vi.fn(() => Date.now()),
