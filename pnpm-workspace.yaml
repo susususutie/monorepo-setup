@@ -7,7 +7,7 @@ packages:
 catalog:
   '@types/node': ^22.13.4
   pinia: ^3.0.1
-  typescript: ^5.7.3
+  typescript: ^5.9.2
   unbuild: ^3.3.1
   vite: 6.1.0
   '@vitejs/plugin-vue': ^5.2.2
@@ -28,8 +28,22 @@ catalog:
   eslint-plugin-react: 7.37.5
   eslint-plugin-react-hooks: 5.2.0
   eslint-plugin-react-refresh: ^0.4.19
-  typescript-eslint: 8.31.0
+  typescript-eslint: ^8.32.0
   globals: 16.0.0
+  # UI 库版本
+  antd: ^5.27.2
+  '@ant-design/icons': ^6.0.1
+  antd-style: ^3.7.1
+  # 测试库版本
+  '@testing-library/jest-dom': ^6.6.3
+  '@testing-library/react': ^16.1.0
+  '@testing-library/user-event': ^14.5.2
+  jsdom: ^25.0.1
+  # 其他工具
+  '@faker-js/faker': ^10.2.0
+  eslint-import-resolver-typescript: ^4.4.4
+  eslint-plugin-import: ^2.32.0
+  eslint-plugin-jsx-a11y: ^6.10.2
 
 ignoredBuiltDependencies:
   - '@monorepo-setup/pkg-utils'
