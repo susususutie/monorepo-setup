@@ -1,7 +1,7 @@
 <script setup lang="ts">
 import { version as viteVersion } from 'vite/package.json'
 import { version as vueVersion } from 'vue'
-import { formatDate, capitalize, one, test, Status, CONFIG } from '@monorepo-setup/pkg-utils'
+import { formatDate, capitalize, Status, CONFIG } from '@monorepo-setup/pkg-utils'
 import { createVueMessage, version as vueUiVersion } from '@monorepo-setup/pkg-vue-ui'
 import HelloWorld from './components/HelloWorld.vue'
 import ImportDemo from './components/NamedImportDemo.vue'
@@ -11,7 +11,6 @@ import ImportDemo from './components/NamedImportDemo.vue'
 // 使用pkg-utils工具函数
 const currentTime = formatDate(new Date(), 'YYYY-MM-DD HH:mm')
 const appTitle = capitalize('vue playground demo')
-const mathResult = test(one, 1)
 const message = createVueMessage('支持多种导入方式的Vue UI组件库已加载')
 
 // 演示pkg-vue-ui的功能
@@ -34,7 +33,6 @@ const showComponentInfo = () => {
   <p>Vite@{{ viteVersion }} + Vue@{{ vueVersion }} + pkg-vue-ui@{{ vueUiVersion }}</p>
   <p>当前时间: {{ currentTime }}</p>
   <p>状态: {{ Status.SUCCESS }} | API: {{ CONFIG.API_BASE_URL }}</p>
-  <p>计算结果: {{ mathResult }}</p>
   <p>{{ message }}</p>
 
   <!-- pkg-vue-ui 多种导入方式演示 -->
@@ -59,7 +57,6 @@ const showComponentInfo = () => {
 
   <div style="margin: 20px 0; padding: 20px; border: 2px solid #646cff; border-radius: 8px; background: #f9f9f9;">
     <h3>🛠️ pkg-utils 工具库演示</h3>
-    <p>数学工具: test({{ one }}, 1) = {{ mathResult }}</p>
     <p>字符串工具: capitalize('vue playground demo') = {{ appTitle }}</p>
     <p>日期工具: formatDate(当前时间) = {{ currentTime }}</p>
     <button @click="showComponentInfo"
