@@ -203,4 +203,38 @@ describe('useOptimalCols', () => {
     expect(result.current.cols).toBe(1)
     expect(result.current.itemWidth).toBe(300)
   })
+
+  it('应处理非常大的parentWidth', () => {
+    mockUseElementWidth.mockReturnValue({
+      ref: { current: null },
+      width: 10000,
+    })
+
+    const { result } = renderHook(() => useOptimalCols(256, 16, 'greedy'))
+
+    expect(result.current.cols).toBeGreaterThan(1)
+  })
+
+  it('应处理非常大的gap', () => {
+    mockUseElementWidth.mockReturnValue({
+      ref: { current: null },
+      width: 1000,
+    })
+
+    const { result } = renderHook(() => useOptimalCols(100, 100, 'conservative'))
+
+    // cols = floor((1000 + 100) / (100 + 100)) = floor(1100 / 200) = 5
+    expect(result.current.cols).toBe(5)
+  })
+
+  it('应处理极端压缩比例', () => {
+    mockUseElementWidth.mockReturnValue({
+      ref: { current: null },
+      width: 500,
+    })
+
+    const { result } = renderHook(() => useOptimalCols(200, 16, 'compress', 0.5))
+
+    expect(result.current.cols).toBeGreaterThanOrEqual(1)
+  })
 })
