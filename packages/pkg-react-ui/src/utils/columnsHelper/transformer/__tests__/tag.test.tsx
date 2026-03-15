@@ -160,9 +160,7 @@ describe('tagTransformer', () => {
     expect(container.querySelector('.ant-tag')).toBeInTheDocument()
   })
 
-  it('当颜色无效时应发出警告并使用默认颜色', () => {
-    const consoleSpy = vi.spyOn(console, 'warn').mockImplementation(() => {})
-    
+  it('当颜色无效时应使用默认颜色', () => {
     const column = tagTransformer(
       {
         invalid: { color: 'invalid-color', text: '无效' }
@@ -173,10 +171,8 @@ describe('tagTransformer', () => {
     const renderFn = column.render as Function
 
     const { container } = render(renderFn('invalid'))
+    // antd 6.x 不再对无效颜色发出警告，直接使用默认颜色
     expect(container.querySelector('.ant-tag')).toBeInTheDocument()
-    expect(consoleSpy).toHaveBeenCalled()
-
-    consoleSpy.mockRestore()
   })
 
   it('应支持模式匹配颜色', () => {

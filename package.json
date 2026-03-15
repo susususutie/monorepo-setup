@@ -9,7 +9,10 @@
     "preview:react": "pnpm --filter react preview",
     "dev:vue": "pnpm --filter vue dev",
     "build:vue": "pnpm --filter vue build",
-    "preview:vue": "pnpm --filter vue preview"
+    "preview:vue": "pnpm --filter vue preview",
+    "test": "pnpm -r test",
+    "test:utils": "pnpm --filter pkg-utils test",
+    "test:react-ui": "pnpm --filter pkg-react-ui test"
   },
   "devDependencies": {},
   "engines": {

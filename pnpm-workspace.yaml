@@ -18,7 +18,7 @@ catalog:
   '@vitest/coverage-v8': ^4.1.0
   vue: ^3.5.13
   vue-tsc: ^3.2.0
-  '@vue/tsconfig': ^0.7.0
+  '@vue/tsconfig': ^0.9.0
   react: ^18.3.1
   react-dom: ^18.3.1
   '@types/react': ^18.3.24
@@ -40,7 +40,7 @@ catalog:
   '@testing-library/user-event': ^14.5.2
   jsdom: ^25.0.1
   # 其他工具
-  '@faker-js/faker': ^10.2.0
+  '@faker-js/faker': ^10.3.0
   eslint-import-resolver-typescript: ^4.4.4
   eslint-plugin-import: ^2.32.0
   eslint-plugin-jsx-a11y: ^6.10.2

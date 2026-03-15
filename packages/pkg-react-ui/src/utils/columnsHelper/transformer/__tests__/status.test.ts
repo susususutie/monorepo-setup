@@ -88,28 +88,27 @@ describe('statusTransformer', () => {
     expect(render(null)).toBe('N/A')
   })
 
-  it('应支持nillText作为null和undefined的默认值', () => {
+  it('应支持nullText作为null的默认值', () => {
     const column = statusTransformer(
-      { nillText: '无数据', active: '运行中' },
+      { nullText: '无数据', active: '运行中' },
       { title: 'Status', dataIndex: 'status' },
       globalConfig
     )
     const render = column.render as Function
 
     expect(render(null)).toBe('无数据')
-    expect(render(undefined)).toBe('无数据')
+    expect(render(undefined)).toBe(globalConfig.undefinedText)
   })
 
-  it('应支持allEmptyText作为所有空值的默认值', () => {
+  it('应支持undefinedText作为undefined的默认值', () => {
     const column = statusTransformer(
-      { allEmptyText: '--', active: '运行中' },
+      { undefinedText: '--', active: '运行中' },
       { title: 'Status', dataIndex: 'status' },
       globalConfig
     )
     const render = column.render as Function
 
-    expect(render(null)).toBe('--')
     expect(render(undefined)).toBe('--')
-    expect(render('')).toBe('--')
+    expect(render('')).toBe(globalConfig.emptyText)
   })
 })
