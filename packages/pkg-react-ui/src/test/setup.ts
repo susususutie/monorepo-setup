@@ -2,12 +2,13 @@
 import '@testing-library/jest-dom'
 import { vi } from 'vitest'
 
-// Mock ResizeObserver
-globalThis.ResizeObserver = vi.fn().mockImplementation(() => ({
-  observe: vi.fn(),
-  unobserve: vi.fn(),
-  disconnect: vi.fn(),
-}))
+// Mock ResizeObserver - 使用类方式以便 antd 6.x 可以正确实例化
+class MockResizeObserver {
+  observe = vi.fn()
+  unobserve = vi.fn()
+  disconnect = vi.fn()
+}
+globalThis.ResizeObserver = MockResizeObserver
 
 // Mock window.matchMedia
 Object.defineProperty(window, 'matchMedia', {
